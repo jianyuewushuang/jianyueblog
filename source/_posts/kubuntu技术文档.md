@@ -1018,3 +1018,9 @@ systemctl --user reset-failed 2>/dev/null
 ### 生成随机字符串
 
 `openssl rand -hex 32`
+
+### 部分应用中无法切换中文输入法
+
+应用默认走x11显示协议导致无法使用wayland协议的输入法。
+
+electron应用可以添加`--ozone-platform=wayland --enable-wayland-ime`启动参数解决。
